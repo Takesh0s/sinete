@@ -1,0 +1,8 @@
+# Normalize line endings: LF in the repository and in every checkout,
+# so formatting checks behave the same on Windows, macOS and Linux.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary
