@@ -1,0 +1,36 @@
+{
+  "name": "sinete",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The Brazilian letterboxing community: hide boxes, follow clues and collect hand-carved stamps.",
+  "license": "AGPL-3.0-only",
+  "author": "Luiz Phillipe de Souza Santos (https://github.com/Takesh0s)",
+  "homepage": "https://github.com/Takesh0s/sinete#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Takesh0s/sinete.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Takesh0s/sinete/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "5.9"
+  }
+}
