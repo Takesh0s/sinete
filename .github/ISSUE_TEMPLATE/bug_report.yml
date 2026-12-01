@@ -1,0 +1,50 @@
+name: Bug report
+description: Something is not working as expected.
+title: "fix: "
+labels: ["type: bug"]
+type: Bug
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to …
+        2. Click on …
+        3. See the error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - Desktop
+        - Mobile (Android)
+        - Mobile (iOS)
+        - Tablet
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 131, Safari 18…
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or logs
+      description: Never include passwords, e-mails or the location of a hidden box.

@@ -1,0 +1,26 @@
+name: Task
+description: Technical work that is not a user-facing feature (tooling, refactoring, docs, CI).
+labels: ["type: chore"]
+type: Task
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What needs to be done and why.
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks
+      placeholder: |
+        - [ ] …
+        - [ ] …
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+      placeholder: CI is green, documentation updated…
