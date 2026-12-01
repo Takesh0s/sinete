@@ -1,0 +1,13 @@
+# Architecture Decision Records
+
+An Architecture Decision Record (ADR) captures one important decision: the context, what was decided, the alternatives and the consequences. ADRs are never deleted. When a decision changes, a new ADR supersedes the old one.
+
+| #                                     | Decision                                              | Status   |
+| ------------------------------------- | ----------------------------------------------------- | -------- |
+| [0001](0001-nextjs-and-postgresql.md) | Use Next.js as a full-stack framework with PostgreSQL | Accepted |
+
+## Adding an ADR
+
+1. Copy [`template.md`](template.md) to `NNNN-short-title.md`, using the next number.
+2. Fill it in and open a pull request together with the change it describes.
+3. Add it to the table above.
