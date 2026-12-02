@@ -3,6 +3,7 @@ import { ZodError, type ZodType } from "zod";
 import type { User } from "@/db/schema";
 import { getCurrentUser } from "./auth/session";
 import { AppError, forbidden, invalid, unauthorized } from "./errors";
+import { sanitizeForLog } from "./log";
 
 type Handler<P> = (req: NextRequest, ctx: { params: P; user: User | null }) => Promise<unknown>;
 
@@ -42,7 +43,7 @@ export function route<P = Record<string, never>>(handler: Handler<P>) {
           { status: err.status },
         );
       }
-      console.error("[api]", req.method, req.nextUrl.pathname, err);
+      console.error("[api]", sanitizeForLog(req.method), sanitizeForLog(req.nextUrl.pathname), err);
       return NextResponse.json(
         { error: { code: "internal", message: "Algo deu errado do nosso lado. Tente de novo." } },
         { status: 500 },
