@@ -10,6 +10,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   agentRules: false,
+  serverExternalPackages: ["@node-rs/argon2", "pg"],
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

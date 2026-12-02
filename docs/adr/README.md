@@ -6,6 +6,7 @@ An Architecture Decision Record (ADR) captures one important decision: the conte
 | ------------------------------------------------- | ----------------------------------------------------------- | -------- |
 | [0001](0001-nextjs-and-postgresql.md)             | Use Next.js as a full-stack framework with PostgreSQL       | Accepted |
 | [0002](0002-git-flow-and-conventional-commits.md) | Adopt Git Flow, protected branches and Conventional Commits | Accepted |
+| [0003](0003-store-only-approximate-locations.md)  | Store only approximate box locations                        | Accepted |
 
 ## Adding an ADR
 
