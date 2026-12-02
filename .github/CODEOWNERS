@@ -1,0 +1,3 @@
+# Default owner for everything in the repository.
+# Reviewers are requested automatically when a pull request touches these paths.
+* @Takesh0s
