@@ -11,5 +11,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Project setup with Next.js, TypeScript, ESLint, Prettier, commit hooks and a CI pipeline.
 - Contribution guide, code of conduct, security policy, issue and pull request templates, and automated security scanning.
 - PostgreSQL schema with database constraints, row level security, versioned migrations and a demo community seed.
+- Sign-up, sign-in and sign-out with Argon2id passwords, server-side sessions and rate limiting per IP and per account.
 
 [Unreleased]: https://github.com/Takesh0s/sinete/commits/develop
