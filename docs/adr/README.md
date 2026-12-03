@@ -9,6 +9,7 @@ An Architecture Decision Record (ADR) captures one important decision: the conte
 | [0003](0003-store-only-approximate-locations.md)  | Store only approximate box locations                        | Accepted |
 | [0004](0004-server-side-sessions.md)              | Use server-side sessions in HttpOnly cookies                | Accepted |
 | [0005](0005-layered-architecture.md)              | Keep business rules in a service layer                      | Accepted |
+| [0006](0006-css-with-design-tokens.md)            | Write CSS by hand on top of design tokens                   | Accepted |
 
 ## Adding an ADR
 
