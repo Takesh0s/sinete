@@ -8,6 +8,7 @@ An Architecture Decision Record (ADR) captures one important decision: the conte
 | [0002](0002-git-flow-and-conventional-commits.md) | Adopt Git Flow, protected branches and Conventional Commits | Accepted |
 | [0003](0003-store-only-approximate-locations.md)  | Store only approximate box locations                        | Accepted |
 | [0004](0004-server-side-sessions.md)              | Use server-side sessions in HttpOnly cookies                | Accepted |
+| [0005](0005-layered-architecture.md)              | Keep business rules in a service layer                      | Accepted |
 
 ## Adding an ADR
 
