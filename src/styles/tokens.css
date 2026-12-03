@@ -1,0 +1,145 @@
+/* Design tokens — mirrored from the Figma "Assets" page (Color collection, Light/Dark modes). */
+:root {
+  --bg-page: #f4ede0;
+  --bg-surface: #fbf8f2;
+  --bg-sunken: #e9dfcc;
+  --bg-inverse: #1f2a36;
+  --bg-emphasis: #1f2a36;
+  --text-primary: #1f2a36;
+  --text-secondary: #6b7480;
+  --text-inverse: #fbf8f2;
+  --text-on-emphasis: #fbf8f2;
+  --border-default: #d6c8ae;
+  --border-strong: #1f2a36;
+  --brand: #a3312a;
+  --brand-hover: #7e241f;
+  --brand-subtle: #f6deda;
+  --on-brand: #fbf8f2;
+  --success: #2f5d3a;
+  --success-subtle: #ddeadf;
+  --warning: #c8962e;
+  --warning-subtle: #f5e8c8;
+  --ink: #1f2a36;
+  --map-land: #e9dfcc;
+  --map-contour: #d6c8ae;
+  --map-park: #ddeadf;
+  --map-park-stroke: #8db396;
+  --map-water: #c9dce3;
+  --map-water-stroke: #a9c4cf;
+  --map-road: #fbf8f2;
+  --map-trail: #6b7480;
+  /* The footer and logo keep their own palette in both modes. */
+  --footer-bg: #1f2a36;
+  --footer-text: #fbf8f2;
+  --pin-stroke: #fbf8f2;
+
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  --shadow-card: 0 2px 8px rgb(31 42 54 / 0.08);
+  --shadow-stamp: 3px 3px 0 var(--ink);
+  --shadow-popover: 0 12px 32px rgb(31 42 54 / 0.16);
+
+  --content: 1280px;
+  --gutter: 16px;
+  --tabbar-h: 64px;
+  --appbar-h: 56px;
+  color-scheme: light;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+/* Dark mode: follows the system unless the person picked a theme (data-theme on <html>). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-page: #141a21;
+    --bg-surface: #1c242d;
+    --bg-sunken: #26303b;
+    --bg-inverse: #f4ede0;
+    --bg-emphasis: #1c242d;
+    --text-primary: #f4ede0;
+    --text-secondary: #a8aeb5;
+    --text-inverse: #1f2a36;
+    --text-on-emphasis: #f4ede0;
+    --border-default: #26303b;
+    --border-strong: #e9dfcc;
+    --brand: #d9867e;
+    --brand-hover: #a3312a;
+    --brand-subtle: #7e241f;
+    --on-brand: #1f2a36;
+    --success: #8db396;
+    --success-subtle: #234630;
+    --warning: #c8962e;
+    --warning-subtle: #3e3420;
+    --ink: #f4ede0;
+    --map-land: #1c242d;
+    --map-contour: #26303b;
+    --map-park: #1e3326;
+    --map-park-stroke: #234630;
+    --map-water: #22343e;
+    --map-water-stroke: #3b5a68;
+    --map-road: #26303b;
+    --map-trail: #a8aeb5;
+    --footer-bg: #1c242d;
+    --footer-text: #f4ede0;
+    --pin-stroke: #141a21;
+    --shadow-card: 0 2px 8px rgb(0 0 0 / 0.3);
+    --shadow-popover: 0 12px 32px rgb(0 0 0 / 0.45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg-page: #141a21;
+  --bg-surface: #1c242d;
+  --bg-sunken: #26303b;
+  --bg-inverse: #f4ede0;
+  --bg-emphasis: #1c242d;
+  --text-primary: #f4ede0;
+  --text-secondary: #a8aeb5;
+  --text-inverse: #1f2a36;
+  --text-on-emphasis: #f4ede0;
+  --border-default: #26303b;
+  --border-strong: #e9dfcc;
+  --brand: #d9867e;
+  --brand-hover: #a3312a;
+  --brand-subtle: #7e241f;
+  --on-brand: #1f2a36;
+  --success: #8db396;
+  --success-subtle: #234630;
+  --warning: #c8962e;
+  --warning-subtle: #3e3420;
+  --ink: #f4ede0;
+  --map-land: #1c242d;
+  --map-contour: #26303b;
+  --map-park: #1e3326;
+  --map-park-stroke: #234630;
+  --map-water: #22343e;
+  --map-water-stroke: #3b5a68;
+  --map-road: #26303b;
+  --map-trail: #a8aeb5;
+  --footer-bg: #1c242d;
+  --footer-text: #f4ede0;
+  --pin-stroke: #141a21;
+  --shadow-card: 0 2px 8px rgb(0 0 0 / 0.3);
+  --shadow-popover: 0 12px 32px rgb(0 0 0 / 0.45);
+  color-scheme: dark;
+}
