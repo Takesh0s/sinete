@@ -67,7 +67,9 @@ export function Footer() {
           </div>
         </div>
         <div className="site-footer__bottom mono-s">
-          <span>© 2026 Sinete · Feito no Brasil</span>
+          <span>
+            © 2026 Sinete · Feito no Brasil · <Link href="/privacidade">Privacidade</Link>
+          </span>
           <span>Deixe a trilha como encontrou — ou melhor.</span>
         </div>
       </div>
