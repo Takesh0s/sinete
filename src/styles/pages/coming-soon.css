@@ -1,0 +1,44 @@
+/* Placeholder for sections scheduled for upcoming releases */
+
+.soon {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.soon__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.soon__head > div {
+  max-width: 720px;
+}
+
+.soon__head .stamp {
+  display: none;
+}
+
+.soon__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+
+.soon__list li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .soon {
+    gap: 48px;
+    padding-block: 64px 24px;
+  }
+  .soon__head .stamp {
+    display: inline-grid;
+  }
+}
