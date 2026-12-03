@@ -1,0 +1,182 @@
+/* Logging flow, "sinetar" (/caixa/[slug]/sinetar) */
+
+.sinetar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: min(860px, 100%);
+  margin-inline: auto;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.stepper__step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stepper__step.is-reached {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.stepper__step + .stepper__step::before {
+  content: "";
+  width: 16px;
+  height: 1.5px;
+  background: var(--border-strong);
+}
+
+@media (min-width: 768px) {
+  .stepper {
+    font-size: 16px;
+    gap: 14px;
+  }
+  .stepper__step + .stepper__step::before {
+    width: 64px;
+  }
+}
+
+.spread {
+  display: grid;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: var(--shadow-stamp);
+  overflow: hidden;
+}
+
+.spread__page {
+  padding: 20px;
+}
+
+.spread__page + .spread__page {
+  border-top: 1.5px solid var(--ink);
+}
+
+.spread__page {
+  position: relative;
+}
+
+.spread__page > * {
+  position: relative;
+}
+
+.spread__page--ruled::before {
+  content: "";
+  position: absolute;
+  inset: 76px 0 0 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 31px,
+    var(--border-default) 31px 32px
+  );
+}
+
+.spread__body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+}
+
+.spread__page:first-child .spread__body {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .spread {
+    grid-template-columns: 1fr 1fr;
+  }
+  .spread__page {
+    padding: 28px 32px 56px;
+  }
+  .spread__page + .spread__page {
+    border-top: 0;
+    border-left: 1.5px solid var(--ink);
+  }
+  .spread__body {
+    padding-top: 40px;
+  }
+}
+
+.result-options {
+  display: grid;
+  gap: 12px;
+}
+
+.result-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px;
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+.result-option.is-on {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 1px var(--brand);
+}
+
+@media (min-width: 768px) {
+  .result-options {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .result-option {
+    padding: 28px;
+  }
+}
+
+.rating {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.rating__star {
+  color: var(--text-secondary);
+}
+
+.rating__star.is-on {
+  color: var(--warning);
+}
+
+.rating__star.is-on svg {
+  fill: var(--warning);
+}
+
+.series-check,
+.trail-check {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-default);
+}
+
+.trail-check {
+  background: var(--success-subtle);
+  border: 0;
+}
+
+.series-check legend,
+.trail-check legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 4px;
+}
