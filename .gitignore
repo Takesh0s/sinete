@@ -1,8 +1,9 @@
 node_modules
 .next
 out
-.env
-.env.local
+# Local environment files (only the documented example is versioned)
+.env*
+!.env.example
 *.tsbuildinfo
 next-env.d.ts
 coverage

@@ -1,0 +1,177 @@
+/* Box detail page (/caixa/[slug]) */
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.box__head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.box__title {
+  font: 600 32px/1.15 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.box__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.box__layout,
+.box__main,
+.box__side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.box__stamp {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.box__stamp-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 16px 20px;
+  background: var(--bg-sunken);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.box__clue,
+.box__log,
+.box__series {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.box__info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.box__map {
+  height: 180px;
+}
+
+.log-list--long > li:nth-child(n + 6) {
+  display: none;
+}
+
+.box__log:has(.log-more input:checked) .log-list--long > li {
+  display: flex;
+}
+
+.log-more {
+  align-self: center;
+  cursor: pointer;
+}
+
+.log-more__close,
+.log-more:has(input:checked) .log-more__open {
+  display: none;
+}
+
+.log-more:has(input:checked) .log-more__close {
+  display: inline;
+}
+
+.spoiler {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+  background: var(--bg-sunken);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.spoiler__text {
+  display: block;
+  font-size: 14px;
+  color: var(--text-secondary);
+  filter: blur(5px);
+  user-select: none;
+}
+
+.spoiler.is-open .spoiler__text {
+  filter: none;
+  user-select: text;
+  color: var(--text-primary);
+}
+
+.series {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.series__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.series__item.is-current .stamp {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+
+@media (min-width: 1024px) {
+  .box {
+    gap: 28px;
+  }
+  .box__title {
+    font-size: 56px;
+    line-height: 1.1;
+  }
+  .box__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 40px;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+  .box__main,
+  .box__side {
+    gap: 32px;
+  }
+  /* Stamp + actions: first on mobile, top of the side column on desktop. */
+  .box__stamp {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 24px;
+  }
+  .box__stamp-art {
+    padding: 36px 24px 28px;
+  }
+  .box__main {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .box__side {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .box__map {
+    height: 220px;
+  }
+}

@@ -1,0 +1,98 @@
+/* Sign-in and sign-up pages (/entrar, /criar-conta) */
+
+.auth {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+
+.auth__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth__form--narrow {
+  width: min(480px, 100%);
+  margin-inline: auto;
+}
+
+.auth__pair {
+  display: grid;
+  gap: 20px;
+}
+
+.auth__side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth__preview {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 24px;
+}
+
+.auth__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth__steps li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.auth__n {
+  font: 600 40px/0.9 var(--font-display);
+  color: var(--brand);
+  min-width: 26px;
+}
+
+@media (min-width: 900px) {
+  .auth {
+    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+    gap: 64px;
+    padding-block: 24px;
+  }
+  .auth__form {
+    padding: 40px;
+  }
+  .auth__pair {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .auth__side {
+    padding-top: 24px;
+    gap: 28px;
+  }
+  .auth__preview {
+    padding: 56px 48px;
+    gap: 56px;
+  }
+}
+
+.book-page {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-md);
+}
+
+.book-page--ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 27px,
+    var(--border-default) 27px 28px
+  );
+  background-position: 0 14px;
+}
+
+@media (min-width: 900px) {
+  .auth .signature {
+    font-size: 24px;
+  }
+}
