@@ -140,7 +140,7 @@ Reviewers check:
 - **Correctness**: the acceptance criteria are met and edge cases are handled.
 - **Privacy and safety**: no exact box locations, e-mails or private votes are exposed, every read and write goes through the box visibility rules, and personal data stays private by default.
 - **Security**: input is validated with a schema, authorization is checked on the server for each object, and new endpoints that write data are rate limited.
-- **Architecture**: the change respects the layers described in [Coding standards](#coding-standards).
+- **Architecture**: the change respects the layers described in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 - **Tests**: new business rules are covered.
 - **Readability**: names are clear and comments explain _why_, not _what_.
 
@@ -150,7 +150,7 @@ Use GitHub's suggestion feature for small changes, and mark comments as optional
 
 - **TypeScript in strict mode.** Avoid `any`; validate external input with [Zod](https://zod.dev) at the boundary.
 - **Layers.** Pages and API routes are thin. Business rules live in `src/server`, data access goes through Drizzle in `src/db`, and shared helpers live in `src/lib`. UI components never talk to the database.
-- **Privacy by default.** Privacy rules are enforced on the server, never only in the UI. Box locations are never stored precisely.
+- **Privacy by default.** Privacy rules are enforced on the server, never only in the UI. See [ADR 0003](docs/adr/0003-store-only-approximate-locations.md).
 - **Language.** Code, comments, commits and documentation are in English. Text shown to users is in Brazilian Portuguese.
 - **Styling.** Use the design tokens in `src/styles/tokens.css`. No hard-coded colors outside the tokens.
 - **Accessibility.** Interactive elements are reachable by keyboard and have accessible names.
