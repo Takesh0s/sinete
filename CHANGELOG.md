@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-03
+
 ### Added
 
 - Project setup with Next.js, TypeScript, ESLint, Prettier, commit hooks and a CI pipeline.
@@ -23,4 +25,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Logbook with stamp pages, attempts, planted boxes, wishlist and private-by-default visibility.
 - Documentation in English, Portuguese and Spanish, architecture overview, decision records and screenshots.
 
-[Unreleased]: https://github.com/Takesh0s/sinete/commits/develop
+[Unreleased]: https://github.com/Takesh0s/sinete/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Takesh0s/sinete/releases/tag/v0.1.0
