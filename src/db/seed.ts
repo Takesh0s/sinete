@@ -13,6 +13,7 @@ import type { Attribute, BoxType, HikeType, StampColor, StepKind } from "@/lib/d
 import { slugify, toIsoDate } from "@/lib/format";
 import { findCity } from "@/lib/geo";
 import { connectionString, getDb, getPool } from "./index";
+import { runScript } from "./run-script";
 import { boxes, clueSteps, logs, series, users, wishlist } from "./schema";
 
 export const DEMO_EMAIL = "sabia@sinete.dev";
@@ -686,10 +687,8 @@ export async function seed(
 
 const isCli = process.argv[1]?.replace(/\\/g, "/").endsWith("src/db/seed.ts");
 if (isCli) {
-  seed(console.log, { force: process.argv.includes("--force") })
-    .then(() => getPool().end())
-    .catch((err) => {
-      console.error(err);
-      process.exit(1);
-    });
+  void runScript(
+    () => seed(console.log, { force: process.argv.includes("--force") }),
+    () => getPool().end(),
+  );
 }
