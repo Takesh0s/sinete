@@ -11,6 +11,7 @@ import "@/styles/components.css";
 import "@/styles/shared.css";
 import { Chrome } from "@/components/Chrome";
 import { Footer } from "@/components/Footer";
+import { signupsOpen } from "@/lib/features";
 import { getCurrentUser } from "@/lib/auth/session";
 
 export const metadata: Metadata = {
@@ -45,7 +46,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a href="#conteudo" className="skip-link">
           Pular para o conteúdo
         </a>
-        <Chrome user={user ? { trailName: user.trailName, slug: user.slug } : null} />
+        <Chrome
+          user={user ? { trailName: user.trailName, slug: user.slug } : null}
+          signupsOpen={signupsOpen()}
+        />
         <main id="conteudo">{children}</main>
         <Footer />
       </body>
