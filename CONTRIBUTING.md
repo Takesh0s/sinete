@@ -29,6 +29,8 @@ npm run db:setup
 npm run dev
 ```
 
+npm only runs the install scripts of packages listed under `allowScripts` in `package.json`. When a new dependency needs one, read what the script does before approving it with `npm install-scripts approve <package>`, and explain why in the pull request.
+
 `npm install` sets up two Git hooks with [Husky](https://typicode.github.io/husky):
 
 - **pre-commit** runs ESLint and Prettier on the staged files ([lint-staged](https://github.com/lint-staged/lint-staged)).
