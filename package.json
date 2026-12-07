@@ -14,7 +14,7 @@
     "url": "https://github.com/Takesh0s/sinete/issues"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.22"
   },
   "scripts": {
     "dev": "next dev",

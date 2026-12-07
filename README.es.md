@@ -86,7 +86,7 @@ Las razones de cada elección están registradas en los [Architecture Decision R
 
 ### Requisitos
 
-- [Node.js](https://nodejs.org) 22 (ver [`.nvmrc`](.nvmrc))
+- [Node.js](https://nodejs.org) 26, como en [`.nvmrc`](.nvmrc) (22.22 o más reciente también funciona)
 - [Docker](https://www.docker.com) o cualquier instancia de PostgreSQL 16
 
 ### Ejecución local

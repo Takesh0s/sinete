@@ -86,7 +86,7 @@ The reasoning behind these choices is recorded in the [Architecture Decision Rec
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org) 22 (see [`.nvmrc`](.nvmrc))
+- [Node.js](https://nodejs.org) 26, as in [`.nvmrc`](.nvmrc) (22.22 or newer also works)
 - [Docker](https://www.docker.com), or any PostgreSQL 16 instance
 
 ### Run locally

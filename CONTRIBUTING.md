@@ -17,7 +17,7 @@ By participating you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Getting started
 
-Requirements: Node.js 22 (see [`.nvmrc`](.nvmrc)) and Docker.
+Requirements: Node.js 26, as in [`.nvmrc`](.nvmrc) (22.22 or newer also works), and Docker.
 
 ```bash
 git clone https://github.com/Takesh0s/sinete.git
