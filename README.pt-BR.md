@@ -176,7 +176,7 @@ Todas as rotas ficam sob `/api/v1` e retornam `{ "data": … }` em caso de suces
 4. Publique usando `npm run build` como comando de build.
 
 > [!WARNING]
-> Nunca execute `npm run db:seed` em produção: o comando apaga todos os dados existentes. O script se recusa a rodar num banco que não seja local, a menos que você passe `--force`.
+> Nunca execute `npm run db:seed` em produção: o comando apaga todos os dados existentes. O script se recusa a rodar num banco que não seja local, a menos que você passe `--force`, e nesse caso também exige `SEED_DEMO_PASSWORD` (15 caracteres ou mais), para que a senha pública de demonstração nunca funcione num site publicado.
 
 ## Roadmap
 

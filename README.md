@@ -176,7 +176,7 @@ All routes are under `/api/v1` and return `{ "data": … }` on success or `{ "er
 4. Deploy with `npm run build` as the build command.
 
 > [!WARNING]
-> Never run `npm run db:seed` in production: it erases all existing data. The script refuses to run against a database that is not local unless you pass `--force`.
+> Never run `npm run db:seed` in production: it erases all existing data. The script refuses to run against a database that is not local unless you pass `--force`, and then it also needs `SEED_DEMO_PASSWORD` (15 characters or more), so the public demo password never works on a deployed site.
 
 ## Roadmap
 

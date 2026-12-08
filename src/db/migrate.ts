@@ -1,14 +1,12 @@
 import "dotenv/config";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { getDb, getPool } from "./index";
+import { runScript } from "./run-script";
 
-async function main() {
-  await migrate(getDb(), { migrationsFolder: "./drizzle" });
-  console.log("✔ Migrações aplicadas");
-  await getPool().end();
-}
-
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+void runScript(
+  async () => {
+    await migrate(getDb(), { migrationsFolder: "./drizzle" });
+    console.log("✔ Migrações aplicadas");
+  },
+  () => getPool().end(),
+);

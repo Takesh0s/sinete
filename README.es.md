@@ -176,7 +176,7 @@ Todas las rutas están bajo `/api/v1` y devuelven `{ "data": … }` en caso de �
 4. Despliega usando `npm run build` como comando de compilación.
 
 > [!WARNING]
-> Nunca ejecutes `npm run db:seed` en producción: el comando borra todos los datos existentes. El script se niega a ejecutarse en una base de datos que no sea local, salvo que pases `--force`.
+> Nunca ejecutes `npm run db:seed` en producción: el comando borra todos los datos existentes. El script se niega a ejecutarse en una base de datos que no sea local, salvo que pases `--force`, y en ese caso también exige `SEED_DEMO_PASSWORD` (15 caracteres o más), para que la contraseña pública de demostración nunca funcione en un sitio publicado.
 
 ## Hoja de ruta
 

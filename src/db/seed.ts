@@ -11,8 +11,10 @@ import { sql } from "drizzle-orm";
 import { hashPassword } from "@/lib/auth/password";
 import type { Attribute, BoxType, HikeType, StampColor, StepKind } from "@/lib/domain";
 import { slugify, toIsoDate } from "@/lib/format";
+import { PASSWORD_MIN_LENGTH } from "@/lib/validation/auth";
 import { findCity } from "@/lib/geo";
 import { connectionString, getDb, getPool } from "./index";
+import { runScript } from "./run-script";
 import { boxes, clueSteps, logs, series, users, wishlist } from "./schema";
 
 export const DEMO_EMAIL = "sabia@sinete.dev";
@@ -556,14 +558,39 @@ const LOGS: SeedLog[] = [
 
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "postgres", "db"]);
 
+const isLocalDatabase = (url: string) =>
+  LOCAL_HOSTS.has(new URL(url).hostname.replace(/^\[|\]$/g, ""));
+
+/**
+ * The demo password is published in the README, so it is only used on local databases.
+ * Seeding any other database needs SEED_DEMO_PASSWORD, with the same minimum length as the site.
+ */
+export function demoPassword(url: string, chosen = process.env.SEED_DEMO_PASSWORD): string {
+  const password = chosen?.trim();
+  if (password) {
+    if (password.length < PASSWORD_MIN_LENGTH) {
+      throw new Error(
+        `SEED_DEMO_PASSWORD precisa ter pelo menos ${PASSWORD_MIN_LENGTH} caracteres.`,
+      );
+    }
+    return password;
+  }
+  if (!isLocalDatabase(url)) {
+    throw new Error(
+      "Defina SEED_DEMO_PASSWORD para popular um banco que não é local: a senha de demonstração do README é pública.",
+    );
+  }
+  return DEMO_PASSWORD;
+}
+
 /** The seed erases every table, so it only runs against a local database unless forced. */
 export function assertSafeToSeed(url: string, env = process.env.NODE_ENV, force = false): void {
   if (force) return;
   if (env === "production") {
     throw new Error("O seed apaga todos os dados e não roda com NODE_ENV=production.");
   }
-  const host = new URL(url).hostname.replace(/^\[|\]$/g, "");
-  if (!LOCAL_HOSTS.has(host)) {
+  if (!isLocalDatabase(url)) {
+    const host = new URL(url).hostname;
     throw new Error(
       `O seed apaga todos os dados e só roda em banco local (host atual: ${host}). Use --force se tiver certeza.`,
     );
@@ -574,13 +601,15 @@ export async function seed(
   log: (msg: string) => void = console.log,
   options: { force?: boolean } = {},
 ) {
-  assertSafeToSeed(connectionString(), process.env.NODE_ENV, options.force);
+  const url = connectionString();
+  assertSafeToSeed(url, process.env.NODE_ENV, options.force);
+  const password = demoPassword(url);
   const db = getDb();
   await db.execute(
     sql`truncate table wishlist, logs, clue_steps, boxes, series, sessions, users restart identity cascade`,
   );
 
-  const passwordHash = await hashPassword(DEMO_PASSWORD);
+  const passwordHash = await hashPassword(password);
   const userIds = new Map<string, string>();
   for (const [i, [trailName, cityLabel, stampColor, stampGlyph, clubName]] of PEOPLE.entries()) {
     const city = findCity(cityLabel)!;
@@ -681,15 +710,17 @@ export async function seed(
   });
 
   log(`✔ ${PEOPLE.length} letterboxers, ${BOXES.length} caixas e ${LOGS.length} registros criados`);
-  log(`  Conta de demonstração: ${DEMO_EMAIL} / ${DEMO_PASSWORD}`);
+  log(
+    password === DEMO_PASSWORD
+      ? `  Conta de demonstração: ${DEMO_EMAIL} / ${DEMO_PASSWORD}`
+      : `  Conta de demonstração: ${DEMO_EMAIL} (senha definida em SEED_DEMO_PASSWORD)`,
+  );
 }
 
 const isCli = process.argv[1]?.replace(/\\/g, "/").endsWith("src/db/seed.ts");
 if (isCli) {
-  seed(console.log, { force: process.argv.includes("--force") })
-    .then(() => getPool().end())
-    .catch((err) => {
-      console.error(err);
-      process.exit(1);
-    });
+  void runScript(
+    () => seed(console.log, { force: process.argv.includes("--force") }),
+    () => getPool().end(),
+  );
 }
