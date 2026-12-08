@@ -114,7 +114,7 @@ function UserMenu({ user }: { user: ChromeUser }) {
   );
 }
 
-export function Chrome({ user }: { user: ChromeUser | null }) {
+export function Chrome({ user, signupsOpen }: { user: ChromeUser | null; signupsOpen: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
   const inner = innerScreen(pathname);
@@ -158,9 +158,11 @@ export function Chrome({ user }: { user: ChromeUser | null }) {
                 <ButtonLink href="/entrar" variant="ghost" size="sm">
                   Entrar
                 </ButtonLink>
-                <ButtonLink href="/criar-conta" variant="primary" size="sm">
-                  Criar conta
-                </ButtonLink>
+                {signupsOpen && (
+                  <ButtonLink href="/criar-conta" variant="primary" size="sm">
+                    Criar conta
+                  </ButtonLink>
+                )}
               </>
             )}
           </div>

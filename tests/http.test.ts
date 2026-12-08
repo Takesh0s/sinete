@@ -18,6 +18,7 @@ vi.mock("next/headers", () => ({
 
 const { PATCH: patchMe } = await import("@/app/api/v1/me/route");
 const { POST: login } = await import("@/app/api/v1/auth/login/route");
+const { POST: register } = await import("@/app/api/v1/auth/register/route");
 
 const noParams = { params: Promise.resolve({}) } as { params: Promise<Record<string, never>> };
 
@@ -89,5 +90,29 @@ describe("API authorization and request checks", () => {
       );
     for (let i = 0; i < 20; i++) expect((await attempt(i)).status).toBe(401);
     expect((await attempt(99)).status).toBe(429);
+  });
+
+  it("keeps public sign-up closed unless SIGNUPS_OPEN is exactly true", async () => {
+    const body = {
+      trailName: "Quero-quero Atento",
+      email: "quero-quero@exemplo.com",
+      password: "campo aberto de manha",
+      city: "Pelotas, RS",
+      acceptTerms: true,
+    };
+    vi.stubEnv("SIGNUPS_OPEN", "");
+    const closed = await register(request("/api/v1/auth/register", "POST", body), noParams);
+    expect(closed.status).toBe(403);
+    expect((await closed.json()).error.code).toBe("signups_closed");
+
+    vi.stubEnv("SIGNUPS_OPEN", "yes");
+    expect((await register(request("/api/v1/auth/register", "POST", body), noParams)).status).toBe(
+      403,
+    );
+
+    vi.stubEnv("SIGNUPS_OPEN", "true");
+    expect((await register(request("/api/v1/auth/register", "POST", body), noParams)).status).toBe(
+      201,
+    );
   });
 });

@@ -171,7 +171,7 @@ Todas as rotas ficam sob `/api/v1` e retornam `{ "data": … }` em caso de suces
 ## Deploy
 
 1. Provisione um banco PostgreSQL (por exemplo, Neon, Supabase ou Railway).
-2. Configure `DATABASE_URL`, `APP_URL` e `CLIENT_IP_HEADER` na plataforma de hospedagem (por exemplo, Vercel, onde o cabeçalho é `x-real-ip`). No Supabase, use a connection string do pooler, configure `DATABASE_CA_CERT` com o certificado de **Database settings › SSL configuration** e desligue a **Data API**: o Sinete fala direto com o PostgreSQL e toda tabela tem row level security sem políticas.
+2. Configure `DATABASE_URL`, `APP_URL` e `CLIENT_IP_HEADER` na plataforma de hospedagem (por exemplo, Vercel, onde o cabeçalho é `x-real-ip`). No Supabase, use a connection string do pooler, configure `DATABASE_CA_CERT` com o certificado de **Database settings › SSL configuration** e desligue a **Data API**: o Sinete fala direto com o PostgreSQL e toda tabela tem row level security sem políticas. Deixe `SIGNUPS_OPEN` sem valor, o que mantém o cadastro público fechado, até que as contas de menores de 18 anos exijam a confirmação de um responsável.
 3. Execute `npm run db:migrate` apontando para o banco de produção.
 4. Publique usando `npm run build` como comando de build.
 
