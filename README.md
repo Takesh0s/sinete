@@ -86,7 +86,7 @@ The reasoning behind these choices is recorded in the [Architecture Decision Rec
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org) 22 (see [`.nvmrc`](.nvmrc))
+- [Node.js](https://nodejs.org) 26, as in [`.nvmrc`](.nvmrc) (22.22 or newer also works)
 - [Docker](https://www.docker.com), or any PostgreSQL 16 instance
 
 ### Run locally
@@ -171,12 +171,12 @@ All routes are under `/api/v1` and return `{ "data": … }` on success or `{ "er
 ## Deployment
 
 1. Provision a PostgreSQL database (for example Neon, Supabase or Railway).
-2. Set `DATABASE_URL`, `APP_URL` and `CLIENT_IP_HEADER` on your hosting platform (for example Vercel, where the header is `x-real-ip`). On Supabase, use the pooler connection string, set `DATABASE_CA_CERT` with the certificate from **Database settings › SSL configuration**, and turn the **Data API** off: Sinete talks to PostgreSQL directly and every table has row level security without policies.
+2. Set `DATABASE_URL`, `APP_URL` and `CLIENT_IP_HEADER` on your hosting platform (for example Vercel, where the header is `x-real-ip`). On Supabase, use the pooler connection string, set `DATABASE_CA_CERT` with the certificate from **Database settings › SSL configuration**, and turn the **Data API** off: Sinete talks to PostgreSQL directly and every table has row level security without policies. Leave `SIGNUPS_OPEN` unset, which keeps public sign-up closed, until accounts for people under 18 require a guardian's confirmation.
 3. Run `npm run db:migrate` against the production database.
 4. Deploy with `npm run build` as the build command.
 
 > [!WARNING]
-> Never run `npm run db:seed` in production: it erases all existing data. The script refuses to run against a database that is not local unless you pass `--force`.
+> Never run `npm run db:seed` in production: it erases all existing data. The script refuses to run against a database that is not local unless you pass `--force`, and then it also needs `SEED_DEMO_PASSWORD` (15 characters or more), so the public demo password never works on a deployed site.
 
 ## Roadmap
 

@@ -17,7 +17,7 @@ By participating you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Getting started
 
-Requirements: Node.js 22 (see [`.nvmrc`](.nvmrc)) and Docker.
+Requirements: Node.js 26, as in [`.nvmrc`](.nvmrc) (22.22 or newer also works), and Docker.
 
 ```bash
 git clone https://github.com/Takesh0s/sinete.git
@@ -28,6 +28,8 @@ npm install          # also installs the Git hooks
 npm run db:setup
 npm run dev
 ```
+
+npm only runs the install scripts of packages listed under `allowScripts` in `package.json`. When a new dependency needs one, read what the script does before approving it with `npm install-scripts approve <package>`, and explain why in the pull request.
 
 `npm install` sets up two Git hooks with [Husky](https://typicode.github.io/husky):
 

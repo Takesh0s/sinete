@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import { db } from "@/db";
-import { assertSafeToSeed, DEMO_EMAIL, DEMO_PASSWORD } from "@/db/seed";
+import { assertSafeToSeed, DEMO_EMAIL, DEMO_PASSWORD, demoPassword } from "@/db/seed";
 import { verifyPassword } from "@/lib/auth/password";
 
 describe("database and demo seed", () => {
@@ -48,5 +48,14 @@ describe("database and demo seed", () => {
     expect(() =>
       assertSafeToSeed("postgresql://u:p@db.neon.tech/db", "development", true),
     ).not.toThrow();
+  });
+
+  it("never uses the public demo password outside a local database", () => {
+    const local = "postgresql://u:p@localhost:5432/db";
+    const remote = "postgresql://u:p@aws-0-sa-east-1.pooler.supabase.com:5432/postgres";
+    expect(demoPassword(local, "")).toBe(DEMO_PASSWORD);
+    expect(() => demoPassword(remote, "")).toThrow(/SEED_DEMO_PASSWORD/);
+    expect(() => demoPassword(remote, "curta demais")).toThrow(/15 caracteres/);
+    expect(demoPassword(remote, "  uma frase longa e privada  ")).toBe("uma frase longa e privada");
   });
 });

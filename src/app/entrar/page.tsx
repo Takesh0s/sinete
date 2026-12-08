@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
+import { signupsOpen } from "@/lib/features";
 import { safeNext } from "@/lib/redirect";
 import { LoginForm } from "./LoginForm";
 import "@/styles/pages/auth.css";
@@ -16,7 +17,7 @@ export default async function LoginPage({
   if (await getCurrentUser()) redirect(next);
   return (
     <div className="container page">
-      <LoginForm next={next} />
+      <LoginForm next={next} signupsOpen={signupsOpen()} />
     </div>
   );
 }

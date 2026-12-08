@@ -86,7 +86,7 @@ Os motivos de cada escolha estão registrados nas [Architecture Decision Records
 
 ### Pré-requisitos
 
-- [Node.js](https://nodejs.org) 22 (veja [`.nvmrc`](.nvmrc))
+- [Node.js](https://nodejs.org) 26, como no [`.nvmrc`](.nvmrc) (22.22 ou mais novo também funciona)
 - [Docker](https://www.docker.com) ou qualquer instância de PostgreSQL 16
 
 ### Execução local
@@ -171,12 +171,12 @@ Todas as rotas ficam sob `/api/v1` e retornam `{ "data": … }` em caso de suces
 ## Deploy
 
 1. Provisione um banco PostgreSQL (por exemplo, Neon, Supabase ou Railway).
-2. Configure `DATABASE_URL`, `APP_URL` e `CLIENT_IP_HEADER` na plataforma de hospedagem (por exemplo, Vercel, onde o cabeçalho é `x-real-ip`). No Supabase, use a connection string do pooler, configure `DATABASE_CA_CERT` com o certificado de **Database settings › SSL configuration** e desligue a **Data API**: o Sinete fala direto com o PostgreSQL e toda tabela tem row level security sem políticas.
+2. Configure `DATABASE_URL`, `APP_URL` e `CLIENT_IP_HEADER` na plataforma de hospedagem (por exemplo, Vercel, onde o cabeçalho é `x-real-ip`). No Supabase, use a connection string do pooler, configure `DATABASE_CA_CERT` com o certificado de **Database settings › SSL configuration** e desligue a **Data API**: o Sinete fala direto com o PostgreSQL e toda tabela tem row level security sem políticas. Deixe `SIGNUPS_OPEN` sem valor, o que mantém o cadastro público fechado, até que as contas de menores de 18 anos exijam a confirmação de um responsável.
 3. Execute `npm run db:migrate` apontando para o banco de produção.
 4. Publique usando `npm run build` como comando de build.
 
 > [!WARNING]
-> Nunca execute `npm run db:seed` em produção: o comando apaga todos os dados existentes. O script se recusa a rodar num banco que não seja local, a menos que você passe `--force`.
+> Nunca execute `npm run db:seed` em produção: o comando apaga todos os dados existentes. O script se recusa a rodar num banco que não seja local, a menos que você passe `--force`, e nesse caso também exige `SEED_DEMO_PASSWORD` (15 caracteres ou mais), para que a senha pública de demonstração nunca funcione num site publicado.
 
 ## Roadmap
 
