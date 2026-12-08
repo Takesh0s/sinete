@@ -8,7 +8,7 @@ import { Field } from "@/components/Field";
 import { Icon } from "@/components/Icon";
 import { type ApiClientError, api } from "@/lib/client-api";
 
-export function LoginForm({ next }: { next: string }) {
+export function LoginForm({ next, signupsOpen }: { next: string; signupsOpen: boolean }) {
   const router = useRouter();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState<string | null>(null);
@@ -70,12 +70,14 @@ export function LoginForm({ next }: { next: string }) {
       <Button type="submit" icon="seta-direita" block disabled={busy}>
         {busy ? "Entrando…" : "Entrar"}
       </Button>
-      <p className="small muted" style={{ textAlign: "center" }}>
-        Ainda não tem conta?{" "}
-        <Link href={`/criar-conta?next=${encodeURIComponent(next)}`} className="link">
-          Criar conta
-        </Link>
-      </p>
+      {signupsOpen && (
+        <p className="small muted" style={{ textAlign: "center" }}>
+          Ainda não tem conta?{" "}
+          <Link href={`/criar-conta?next=${encodeURIComponent(next)}`} className="link">
+            Criar conta
+          </Link>
+        </p>
+      )}
     </form>
   );
 }

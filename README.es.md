@@ -86,7 +86,7 @@ Las razones de cada elección están registradas en los [Architecture Decision R
 
 ### Requisitos
 
-- [Node.js](https://nodejs.org) 22 (ver [`.nvmrc`](.nvmrc))
+- [Node.js](https://nodejs.org) 26, como en [`.nvmrc`](.nvmrc) (22.22 o más reciente también funciona)
 - [Docker](https://www.docker.com) o cualquier instancia de PostgreSQL 16
 
 ### Ejecución local
@@ -171,7 +171,7 @@ Todas las rutas están bajo `/api/v1` y devuelven `{ "data": … }` en caso de �
 ## Despliegue
 
 1. Crea una base de datos PostgreSQL (por ejemplo, Neon, Supabase o Railway).
-2. Configura `DATABASE_URL`, `APP_URL` y `CLIENT_IP_HEADER` en la plataforma de alojamiento (por ejemplo, Vercel, donde el encabezado es `x-real-ip`). En Supabase, usa la cadena de conexión del pooler, configura `DATABASE_CA_CERT` con el certificado de **Database settings › SSL configuration** y desactiva la **Data API**: Sinete se conecta directamente a PostgreSQL y todas las tablas tienen row level security sin políticas.
+2. Configura `DATABASE_URL`, `APP_URL` y `CLIENT_IP_HEADER` en la plataforma de alojamiento (por ejemplo, Vercel, donde el encabezado es `x-real-ip`). En Supabase, usa la cadena de conexión del pooler, configura `DATABASE_CA_CERT` con el certificado de **Database settings › SSL configuration** y desactiva la **Data API**: Sinete se conecta directamente a PostgreSQL y todas las tablas tienen row level security sin políticas. Deja `SIGNUPS_OPEN` sin valor, lo que mantiene cerrado el registro público, hasta que las cuentas de menores de 18 años requieran la confirmación de un responsable.
 3. Ejecuta `npm run db:migrate` contra la base de datos de producción.
 4. Despliega usando `npm run build` como comando de compilación.
 

@@ -21,6 +21,8 @@ export const conflict = (msg: string, fields?: Record<string, string>) =>
   new AppError(409, "conflict", msg, fields);
 export const invalid = (msg: string, fields?: Record<string, string>) =>
   new AppError(422, "invalid", msg, fields);
+export const signupsClosed = () =>
+  new AppError(403, "signups_closed", "O cadastro ainda não está aberto ao público.");
 export const tooMany = (msg = "Muitas tentativas. Aguarde alguns minutos e tente de novo.") =>
   new AppError(429, "rate_limited", msg);
 
