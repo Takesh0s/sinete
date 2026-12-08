@@ -55,8 +55,18 @@ jobs:
           --verbose
 
   test:
-    name: Tests
+    # "Tests" runs on the development version in .nvmrc and is the required check. The second
+    # entry keeps the oldest Node.js version allowed by package.json "engines" working.
+    name: ${{ matrix.name }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Tests
+            node: ""
+          - name: Tests on Node 22
+            node: "22"
     services:
       postgres:
         image: postgres:16-alpine
@@ -79,6 +89,8 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
+          # An empty node-version falls back to .nvmrc.
+          node-version: ${{ matrix.node }}
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
